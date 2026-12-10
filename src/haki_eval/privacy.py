@@ -22,7 +22,7 @@ _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "national_id",
         re.compile(
-            r"(?i)\b(?:national\s+id|identity\s+(?:number|no\.? )|id\s+(?:number|no\.?))"
+            r"(?i)\b(?:national\s+id|identity\s+(?:number|no\.?)|id\s+(?:number|no\.?))"
             r"\s*[:#-]?\s*(\d{7,8})\b"
         ),
     ),
