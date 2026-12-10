@@ -34,7 +34,7 @@ Record the seed and publish per-document-type split counts. The splitter is dete
 
 ## Dataset
 
-See [the dataset card](docs/dataset-card.md), [record schema](datasets/schema/benchmark-record.schema.json) and [annotation guidelines](docs/annotation-guidelines.md). All sample names and identifiers are symbolic placeholders; there are no client records, real identity numbers, addresses or production data.
+See [the dataset card](docs/dataset-card.md), [record schema](datasets/schema/benchmark-record.schema.json), [annotation guidelines](docs/annotation-guidelines.md), [scanned-document OCR protocol](docs/scanned-document-protocol.md), and [independent legal-practitioner review protocol](docs/independent-review-protocol.md). The OCR ground-truth schema is provided at [ocr-ground-truth.schema.json](datasets/schema/ocr-ground-truth.schema.json); no scanned image corpus or OCR ground-truth transcripts are included yet. All sample names and identifiers are symbolic placeholders; there are no client records, real identity numbers, addresses or production data.
 
 ## Data handling
 
@@ -46,7 +46,7 @@ For every reported result, record dataset version, sample selection, language/sc
 
 ## Limitations and roadmap
 
-The starter set has ten text-only English examples and is too small and templated to support accuracy, privacy, fairness or generalisation claims. It contains no OCR images, Kiswahili samples, independent adjudication or validated legal annotations. Expansion, expert annotation, scanned-document ground truth, structured extraction evaluation and advocate time studies remain future work. No benchmark performance results are claimed.
+The starter set has ten text-only English examples and is too small and templated to support accuracy, privacy, fairness or generalisation claims. It contains no OCR images, Kiswahili samples, independent adjudication or validated legal annotations. Expansion, expert annotation, scanned-document ground truth, structured extraction evaluation and advocate time studies remain future work. This branch adds protocols and a schema for those next steps, but does not yet include scanned images, adjudicated transcripts or completed practitioner reviews. No benchmark performance results are claimed.
 
 ## Licence
 
