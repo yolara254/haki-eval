@@ -77,5 +77,5 @@ def test_synthetic_ocr_ground_truth_points_to_existing_svg_masters():
             for element in svg_root.iter()
             if element.tag.endswith("text") and element.text
         )
-        assert record["reference_text"] in visible_text
+        assert record["reference_text"] == visible_text
         assert record["source_record_id"].startswith("SYN-")
