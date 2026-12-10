@@ -1,6 +1,12 @@
+from pathlib import Path
+import sys
+
 from PIL import Image
 
-from scripts.run_ocr_baseline import make_variants
+SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS_DIR))
+
+from run_ocr_baseline import make_variants  # noqa: E402
 
 
 def test_ocr_variant_generator_returns_expected_deterministic_profiles():
