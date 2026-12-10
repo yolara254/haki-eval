@@ -1,21 +1,42 @@
 # HAKI-EVAL
 
-Open-source research toolkit for evaluating privacy, accuracy and reliability in AI-assisted legal-document workflows using synthetic Kenyan legal documents. Initial metrics and evaluation components are under development.
+An open-source research toolkit for evaluating privacy, accuracy and reliability in AI-assisted legal-document workflows. This initial implementation provides reproducible baseline metrics for OCR, identifier detection, pseudonymisation and exact-string leakage checks.
 
-## Project status
+## Status and scope
 
-This repository is an early research prototype. It does not process live HAKI client files and is not connected to the HAKI production platform. Use synthetic or explicitly authorised data only.
+HAKI-EVAL is an independent research prototype. It is not connected to the HAKI production platform and must not be used to process live client files. Included tests use synthetic examples only. Metrics are measurement aids, not proof that a system is safe or legally compliant.
 
-## Initial scope
+## Included metrics
 
-- Baseline OCR metrics: word error rate (WER) and character error rate (CER).
-- Identifier-detection metrics: precision, recall and F1.
-- Reproducible evaluation protocols and synthetic benchmark schemas (planned).
+- OCR: word error rate (WER) and character error rate (CER), using edit distance.
+- Identifier detection: precision, recall and F1 over document-level identifier sets.
+- Pseudonymisation: replacement coverage over supplied expected identifiers.
+- Exact-string leakage: detection of supplied sensitive strings in candidate text.
 
-## Safety and data handling
+The functions document denominators and empty-input conventions. Exact-string checks cannot detect aliases, variants, inferred identities or unknown identifiers.
 
-Never commit client records, personal data, identity mappings, credentials, production configuration or confidential case documents. See `SECURITY.md` once added.
+## Quick start
+
+Requires Python 3.10 or later.
+
+    python -m pip install -e ".[dev]"
+    pytest
+    haki-eval demo
+
+The demo uses synthetic text and prints a JSON report.
+
+## Data handling
+
+Use synthetic or explicitly authorised, appropriately minimised data only. Never commit client records, personal data, identity mappings, credentials, production configuration or confidential case documents. See SECURITY.md and docs/threat-model.md.
+
+## Research discipline
+
+For every reported result, record dataset version, sample selection, language/script, OCR engine and version, preprocessing, annotation protocol, exclusions and software version. Publish raw counts alongside rates. Do not present proposed targets as achieved results.
+
+## Roadmap
+
+This release is a metrics foundation. Annotated benchmark sets, OCR adapters, structured extraction evaluation, human-review studies and independent validation remain future work. No benchmark results are claimed.
 
 ## Licence
 
-Apache License 2.0. See `LICENSE`.
+Apache License 2.0. See LICENSE.
