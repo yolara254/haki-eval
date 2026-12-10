@@ -30,6 +30,12 @@ jobs:
         run: pytest
       - name: Run synthetic OCR baseline
         run: python scripts/run_ocr_baseline.py
+      - name: Run structured extraction evaluator smoke test
+        run: |
+          python scripts/evaluate_extractions.py \
+            --gold datasets/synthetic/extraction_ground_truth_v0.2.jsonl \
+            --predictions evaluation/extraction/smoke_predictions_v0.2.jsonl \
+            --output evaluation/extraction/smoke-report.json
       - name: Upload synthetic OCR outputs
         uses: actions/upload-artifact@v4
         with:
