@@ -73,7 +73,7 @@ def load_extraction_jsonl(path: str) -> list[dict]:
             except json.JSONDecodeError as exc:
                 raise ValueError(f"Invalid JSON on line {line_number}: {exc}") from exc
             if not isinstance(record, dict):
-                raise ValueError(f"Line {line_number} must contain a JSON object")
+                raise TypeError(f"Line {line_number} must contain a JSON object")
             document_id = record.get("document_id")
             if not isinstance(document_id, str) or not document_id.strip():
                 raise ValueError(f"Line {line_number} has no valid document_id")
