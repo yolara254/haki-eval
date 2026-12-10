@@ -1,4 +1,5 @@
 import json
+import shutil
 from pathlib import Path
 
 from haki_eval.dataset_validation import validate_datasets
@@ -16,8 +17,6 @@ def test_repository_datasets_pass_json_schema_and_asset_validation():
 
 
 def test_validator_reports_invalid_record_and_missing_asset(tmp_path):
-    import shutil
-
     shutil.copytree(ROOT / "datasets", tmp_path / "datasets")
     benchmark_path = tmp_path / "datasets/synthetic/kenyan_legal_documents.jsonl"
     rows = benchmark_path.read_text(encoding="utf-8").splitlines()
