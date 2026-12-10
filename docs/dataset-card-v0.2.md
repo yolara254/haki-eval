@@ -3,10 +3,11 @@
 ## Status
 
 - Dataset ID: `haki-eval-kenyan-legal-synthetic-v0.2`
-- Release status: draft research fixture; awaiting independent Kenyan legal-practitioner review and adjudication.
+- Release status: author-prepared research fixture; not independently reviewed or legally validated.
 - Records: 10 new documents, two in each of five document categories.
 - Language: English only.
 - Source: authored fictional scenarios and symbolic tokens; no client records, court files, real names, real identifiers, actual addresses, court seals or signatures.
+- External review: not a prerequisite for this release and has not been performed.
 
 ## What changed from v0.1
 
@@ -24,20 +25,20 @@ The JSONL annotations mark selected exact token strings for document-level ident
 
 - Test document parsing and schema validation.
 - Test whether systems preserve headings, sections, chronology, attribution, uncertainty and version distinctions.
-- Pilot independent annotation and adjudication workflows.
-- Extend OCR and extraction evaluation after separate page-layout assets and transcripts are independently checked.
+- Test synthetic identifier and extraction pipelines.
+- Extend OCR and extraction evaluation after separate page-layout assets and transcripts are checked.
 
 Do not use this corpus to train or evaluate a model as though it were representative of Kenyan court records. Do not use it as a filing template, legal form, legal advice or evidence of legal correctness.
 
-## Independent review gate
+## Review and quality assurance
 
-Two independent Kenyan legal practitioners should review each document without seeing model output. They should assess structural plausibility, internal consistency, terminology, whether fictional markers are sufficiently conspicuous, and whether the document creates misleading legal implications. Disagreements must be logged and adjudicated by a third reviewer or a designated independent adjudicator. Reviewer identity, qualifications, conflicts, date, protocol version and change log should be recorded in a controlled review register; do not publish personal contact details without consent.
+This release proceeds without external Kenyan legal-practitioner reviewers or an adjudicator. The corpus is author-prepared and receives automated structural/schema checks in CI; those checks do not assess legal accuracy, procedural plausibility or semantic correctness. The repository includes an optional review protocol and worksheets that may be used in a later release, but completing them is not a condition for this research-fixture release.
 
-Until that process is completed, the corpus remains **unreviewed draft synthetic material**. This repository change does not itself constitute independent legal review.
+Describe the corpus accurately as **synthetic, author-prepared, and not independently reviewed**. Do not describe it as legally validated, practitioner-approved, representative or gold-standard. Any future external review must be separately evidenced and versioned; it must not be inferred from passing CI.
 
 ## Limitations
 
-The ten examples are English-only, manually authored, short and deliberately simplified. They do not cover Kiswahili, handwriting, stamps, seals, authentic court typography, real-world scan artefacts, all Kenyan document types or the diversity of actual criminal proceedings. The symbolic tokens make direct identifier annotation easy and do not model realistic privacy risks. The corpus must not be described as representative, validated, gold-standard or practitioner-approved until the review gate is completed and evidence is recorded.
+The ten examples are English-only, manually authored, short and deliberately simplified. They do not cover Kiswahili, handwriting, stamps, seals, authentic court typography, real-world scan artefacts, all Kenyan document types or the diversity of actual criminal proceedings. The symbolic tokens make direct identifier annotation easy and do not model realistic privacy risks. The scenarios are research fixtures, not legal templates or authoritative statements of Kenyan law.
 
 ## Data governance and licence
 
