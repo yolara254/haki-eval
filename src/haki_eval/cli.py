@@ -1,8 +1,9 @@
-"""Synthetic-only command-line demonstration."""
+"""Command-line tools for synthetic HAKI-EVAL demonstrations and validation."""
 
 import argparse
 import json
 
+from .dataset_validation import validate_datasets
 from .metrics import (
     cer,
     exact_string_leakage,
@@ -30,9 +31,17 @@ def demo_report() -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="haki-eval")
-    parser.add_argument("command", choices=["demo"])
-    if parser.parse_args().command == "demo":
+    parser.add_argument("command", choices=["demo", "validate-datasets"])
+    command = parser.parse_args().command
+
+    if command == "demo":
         print(json.dumps(demo_report(), indent=2, sort_keys=True))
+        return
+
+    report = validate_datasets()
+    print(json.dumps(report, indent=2, sort_keys=True))
+    if report["status"] != "passed":
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
