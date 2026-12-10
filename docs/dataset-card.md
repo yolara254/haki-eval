@@ -26,7 +26,7 @@ Use `split_by_document` with a recorded seed. Assignment is deterministic and ex
 
 ## Limitations
 
-This set is too small and too templated to support claims about OCR accuracy, identifier recall, privacy protection, model quality, fairness or real-world legal-document performance. It contains no scanned images and no Kiswahili or other language examples. The examples should be expanded, independently reviewed and versioned before formal evaluation. A practitioner-review protocol and blank worksheet are included, but no independent review has yet been completed.
+This set is too small and too templated to support claims about OCR accuracy, identifier recall, privacy protection, model quality, fairness or real-world legal-document performance. It includes five clean synthetic SVG page masters and a CI-generated OCR smoke-test pipeline with five controlled raster variants per master. These are not real-world scans. No Kiswahili or other language examples are included. The examples should be expanded, independently reviewed and versioned before formal evaluation. A practitioner-review protocol and blank worksheet are included, but no independent review has yet been completed.
 
 ## Data governance
 
