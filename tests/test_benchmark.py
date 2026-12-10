@@ -56,3 +56,26 @@ def test_document_split_is_deterministic_and_exclusive():
     assert first == second
     assert set(first) == {record["document_id"] for record in records}
     assert set(first.values()) <= {"train", "dev", "test"}
+
+
+def test_synthetic_ocr_ground_truth_points_to_existing_svg_masters():
+    import json
+    import xml.etree.ElementTree as ET
+
+    root = Path(__file__).parents[1]
+    manifest = root / "datasets" / "scanned_synthetic" / "ground_truth.jsonl"
+    records = [json.loads(line) for line in manifest.read_text(encoding="utf-8").splitlines()]
+    assert len(records) == 5
+    assert all(record["synthetic"] is True for record in records)
+    for record in records:
+        image_path = root / record["image_path"]
+        assert image_path.is_file()
+        assert image_path.suffix == ".svg"
+        svg_root = ET.parse(image_path).getroot()
+        visible_text = " ".join(
+            element.text.strip()
+            for element in svg_root.iter()
+            if element.tag.endswith("text") and element.text
+        )
+        assert record["reference_text"] in visible_text
+        assert record["source_record_id"].startswith("SYN-")
