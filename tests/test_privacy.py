@@ -1,3 +1,4 @@
+# ruff: noqa: I001
 import pytest
 
 from haki_eval.metrics import exact_string_leakage, pseudonymisation_coverage
