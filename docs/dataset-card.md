@@ -18,7 +18,7 @@ Categories: bail application, charge sheet, witness statement, court order and h
 
 ## Annotation
 
-Annotations identify exact placeholder strings in the text. Labels are coarse categories for pipeline tests, not a complete Kenyan personal-data taxonomy. No span offsets, legal fact extraction labels, OCR ground truth images or legal correctness labels are supplied in this version.
+Annotations identify exact placeholder strings in the text. Labels are coarse categories for pipeline tests, not a complete Kenyan personal-data taxonomy. No span offsets, legal fact extraction labels, OCR ground truth images or legal correctness labels are supplied in this version. A separate OCR ground-truth schema and scanned-document protocol are provided as preparation for a future image corpus; they do not mean that such images or transcripts are currently present.
 
 ## Splits
 
@@ -26,7 +26,7 @@ Use `split_by_document` with a recorded seed. Assignment is deterministic and ex
 
 ## Limitations
 
-This set is too small and too templated to support claims about OCR accuracy, identifier recall, privacy protection, model quality, fairness or real-world legal-document performance. It contains no scanned images and no Kiswahili or other language examples. The examples should be expanded, independently reviewed and versioned before formal evaluation.
+This set is too small and too templated to support claims about OCR accuracy, identifier recall, privacy protection, model quality, fairness or real-world legal-document performance. It contains no scanned images and no Kiswahili or other language examples. The examples should be expanded, independently reviewed and versioned before formal evaluation. A practitioner-review protocol and blank worksheet are included, but no independent review has yet been completed.
 
 ## Data governance
 
