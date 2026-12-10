@@ -51,7 +51,8 @@
           "enum": [
             "png",
             "tiff",
-            "jpeg"
+            "jpeg",
+            "svg"
           ]
         },
         "dpi": {
