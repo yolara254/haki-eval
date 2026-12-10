@@ -7,7 +7,7 @@
 - Records: 10 new documents, two in each of five document categories.
 - Language: English only.
 - Source: authored fictional scenarios and symbolic tokens; no client records, court files, real names, real identifiers, actual addresses, court seals or signatures.
-- External review: not a prerequisite for this release and has not been performed.
+- Independent practitioner review: not part of the current development or release workflow.
 
 ## What changed from v0.1
 
@@ -30,11 +30,20 @@ The JSONL annotations mark selected exact token strings for document-level ident
 
 Do not use this corpus to train or evaluate a model as though it were representative of Kenyan court records. Do not use it as a filing template, legal form, legal advice or evidence of legal correctness.
 
-## Review and quality assurance
+## Quality assurance approach
 
-This release proceeds without external Kenyan legal-practitioner reviewers or an adjudicator. The corpus is author-prepared and receives automated structural/schema checks in CI; those checks do not assess legal accuracy, procedural plausibility or semantic correctness. The repository includes an optional review protocol and worksheets that may be used in a later release, but completing them is not a condition for this research-fixture release.
+The current project uses internal technical QA and automated CI; independent practitioner review is not a release prerequisite or an active task. The QA process is documented in [the internal QA checklist](internal-qa-checklist.md) and covers:
 
-Describe the corpus accurately as **synthetic, author-prepared, and not independently reviewed**. Do not describe it as legally validated, practitioner-approved, representative or gold-standard. Any future external review must be separately evidenced and versioned; it must not be inferred from passing CI.
+- Synthetic-data and placeholder integrity.
+- JSONL and schema validity.
+- Annotation-to-source consistency and extraction fixture checks.
+- Regression tests for expected failure cases.
+- Reproducible test execution and recorded software/dataset versions.
+- Explicit reporting of limitations and unresolved issues.
+
+These checks assess software and dataset consistency only. They do not assess legal accuracy, procedural plausibility, semantic correctness or whether the corpus represents actual Kenyan court records. Passing CI must never be described as legal review or independent validation.
+
+Describe the corpus accurately as **synthetic, author-prepared, and not independently reviewed or legally validated**. Do not describe it as practitioner-approved, representative or gold-standard.
 
 ## Limitations
 
