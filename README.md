@@ -1,10 +1,12 @@
 # HAKI-EVAL
 
-An open-source research toolkit for evaluating privacy, accuracy and reliability in AI-assisted legal-document workflows. The initial implementation provides OCR and identifier-detection metrics, exact-string privacy regression checks, and a small synthetic Kenyan legal-document starter set.
+An open-source research toolkit for evaluating privacy, accuracy and reliability in AI-assisted legal-document workflows. The toolkit includes OCR and identifier-detection metrics, exact-string privacy regression checks, and a synthetic Kenyan legal-document benchmark.
 
 ## Status and scope
 
-HAKI-EVAL is an independent research prototype. It is not connected to the HAKI production platform and must not be used to process live client files. The included benchmark contains twenty explicitly fictional text examples across five document categories. It is a software test fixture, not a validated or representative benchmark.
+HAKI-EVAL is an independent research prototype. It is not connected to the HAKI production platform and must not be used to process live client files. The synthetic corpus contains 30 fictional text records across five document categories, plus controlled synthetic page fixtures for OCR pipeline testing. It is a software and research test fixture, not a validated, representative or gold-standard legal benchmark.
+
+The corpus is author-prepared and has **not been independently reviewed or legally validated**. Independent practitioner review is not part of the current development or release workflow. Quality assurance for this project uses documented internal checks and automated tests; those checks do not establish legal correctness or substitute for independent validation.
 
 ## Included metrics and tools
 
@@ -34,7 +36,13 @@ Record the seed and publish per-document-type split counts. The splitter is dete
 
 ## Dataset
 
-See [the dataset card](docs/dataset-card.md) and the [v0.2 dataset card](docs/dataset-card-v0.2.md). The v0.2 extension adds ten longer, structured fictional records with chronology, corrections, superseded entries, uncertainty and multi-section layouts. It is an author-prepared synthetic research fixture and has not been independently reviewed or legally validated. External practitioner review is not a release prerequisite; optional future-review guidance is available in the [v0.2 review protocol](docs/practitioner-review-v0.2.md). The v0.2 corpus is at [kenyan_legal_documents_v0.2.jsonl](datasets/synthetic/kenyan_legal_documents_v0.2.jsonl). [record schema](datasets/schema/benchmark-record.schema.json), [annotation guidelines](docs/annotation-guidelines.md), [scanned-document OCR protocol](docs/scanned-document-protocol.md), and [optional external legal-practitioner review guidance](docs/independent-review-protocol.md). The OCR ground-truth schema is provided at [ocr-ground-truth.schema.json](datasets/schema/ocr-ground-truth.schema.json). Five synthetic SVG page masters and a ground-truth manifest are included. The CI workflow rasterises them into controlled PNG variants, runs Tesseract, and uploads raw OCR outputs plus WER/CER measurements as a short-lived workflow artifact. These are synthetic pipeline smoke tests, not validated OCR performance results. All sample names and identifiers are symbolic placeholders; there are no client records, real identity numbers, addresses or production data.
+See [the dataset card](docs/dataset-card.md) and [the v0.2 dataset card](docs/dataset-card-v0.2.md). The v0.2 extension adds ten longer, structured fictional records with chronology, corrections, superseded entries, uncertainty and multi-section layouts. The v0.1 and v0.2 text corpora together contain 30 synthetic records across five categories.
+
+The v0.2 corpus is at [kenyan_legal_documents_v0.2.jsonl](datasets/synthetic/kenyan_legal_documents_v0.2.jsonl). See the [record schema](datasets/schema/benchmark-record.schema.json), [annotation guidelines](docs/annotation-guidelines.md), [scanned-document OCR protocol](docs/scanned-document-protocol.md), and [OCR ground-truth schema](datasets/schema/ocr-ground-truth.schema.json). Five synthetic SVG page masters and a ground-truth manifest are included. CI rasterises them into controlled PNG variants, runs Tesseract, and uploads raw OCR outputs plus WER/CER measurements as a short-lived workflow artifact. These are synthetic pipeline smoke tests, not validated OCR performance results.
+
+The project uses an [internal QA checklist](docs/internal-qa-checklist.md) to record dataset integrity checks, annotation checks, regression tests, reproducibility and release limitations. External practitioner review is not required by the current workflow. The older [independent review protocol](docs/independent-review-protocol.md) is retained for reference only and is not an active project task.
+
+All sample names and identifiers are symbolic placeholders; there are no client records, real identity numbers, addresses or production data.
 
 ## Data handling
 
@@ -42,11 +50,13 @@ Use synthetic or explicitly authorised, appropriately minimised data only. Never
 
 ## Research discipline
 
-For every reported result, record dataset version, sample selection, language/script, OCR engine and version, preprocessing, annotation protocol, exclusions and software version. Publish raw counts alongside rates. Do not present proposed targets as achieved results.
+For every reported result, record dataset version, sample selection, language/script, OCR engine and version, preprocessing, annotation protocol, exclusions and software version. Publish raw counts alongside rates. Do not present proposed targets as achieved results. Distinguish automated software checks from legal, semantic or privacy validation.
 
 ## Limitations and roadmap
 
-The starter set has twenty text-only English examples and is too small and templated to support accuracy, privacy, fairness or generalisation claims. It contains only five clean SVG OCR page fixtures, no rasterised scan variants, Kiswahili samples, independent adjudication or validated legal annotations. Expansion, expert annotation, scanned-document ground truth, structured extraction evaluation and advocate time studies remain future work. This branch adds protocols and a schema for those next steps, but does not yet include scanned images, adjudicated transcripts or completed practitioner reviews. No benchmark performance results are claimed.
+The benchmark is small, English-only, manually authored and deliberately simplified. It does not cover Kiswahili, handwriting, authentic court typography, real-world scan artefacts, all Kenyan document types or the diversity of actual criminal proceedings. The symbolic tokens make direct identifier annotation easy and do not model realistic privacy risks. The scenarios are research fixtures, not legal templates or authoritative statements of Kenyan law.
+
+Automated CI and internal QA can catch implementation, schema, consistency and regression errors. They cannot establish legal accuracy, procedural plausibility, representativeness, privacy safety in real workflows or model reliability. No benchmark performance results or independent validation claims are made.
 
 ## Licence
 
