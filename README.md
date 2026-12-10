@@ -4,7 +4,7 @@ An open-source research toolkit for evaluating privacy, accuracy and reliability
 
 ## Status and scope
 
-HAKI-EVAL is an independent research prototype. It is not connected to the HAKI production platform and must not be used to process live client files. The included benchmark contains ten explicitly fictional text examples across five document categories. It is a software test fixture, not a validated or representative benchmark.
+HAKI-EVAL is an independent research prototype. It is not connected to the HAKI production platform and must not be used to process live client files. The included benchmark contains twenty explicitly fictional text examples across five document categories. It is a software test fixture, not a validated or representative benchmark.
 
 ## Included metrics and tools
 
@@ -46,7 +46,7 @@ For every reported result, record dataset version, sample selection, language/sc
 
 ## Limitations and roadmap
 
-The starter set has ten text-only English examples and is too small and templated to support accuracy, privacy, fairness or generalisation claims. It contains no OCR images, Kiswahili samples, independent adjudication or validated legal annotations. Expansion, expert annotation, scanned-document ground truth, structured extraction evaluation and advocate time studies remain future work. This branch adds protocols and a schema for those next steps, but does not yet include scanned images, adjudicated transcripts or completed practitioner reviews. No benchmark performance results are claimed.
+The starter set has twenty text-only English examples and is too small and templated to support accuracy, privacy, fairness or generalisation claims. It contains no OCR images, Kiswahili samples, independent adjudication or validated legal annotations. Expansion, expert annotation, scanned-document ground truth, structured extraction evaluation and advocate time studies remain future work. This branch adds protocols and a schema for those next steps, but does not yet include scanned images, adjudicated transcripts or completed practitioner reviews. No benchmark performance results are claimed.
 
 ## Licence
 
