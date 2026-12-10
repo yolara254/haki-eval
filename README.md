@@ -1,19 +1,20 @@
 # HAKI-EVAL
 
-An open-source research toolkit for evaluating privacy, accuracy and reliability in AI-assisted legal-document workflows. This initial implementation provides reproducible baseline metrics for OCR, identifier detection, pseudonymisation and exact-string leakage checks.
+An open-source research toolkit for evaluating privacy, accuracy and reliability in AI-assisted legal-document workflows. The initial implementation provides OCR and identifier-detection metrics, exact-string privacy regression checks, and a small synthetic Kenyan legal-document starter set.
 
 ## Status and scope
 
-HAKI-EVAL is an independent research prototype. It is not connected to the HAKI production platform and must not be used to process live client files. Included tests use synthetic examples only. Metrics are measurement aids, not proof that a system is safe or legally compliant.
+HAKI-EVAL is an independent research prototype. It is not connected to the HAKI production platform and must not be used to process live client files. The included benchmark contains ten explicitly fictional text examples across five document categories. It is a software test fixture, not a validated or representative benchmark.
 
-## Included metrics
+## Included metrics and tools
 
 - OCR: word error rate (WER) and character error rate (CER), using edit distance.
 - Identifier detection: precision, recall and F1 over document-level identifier sets.
 - Pseudonymisation: replacement coverage over supplied expected identifiers.
 - Exact-string leakage: detection of supplied sensitive strings in candidate text.
+- Benchmark utilities: JSONL loading, synthetic-record validation, document-type coverage and deterministic document-level split assignment.
 
-The functions document denominators and empty-input conventions. Exact-string checks cannot detect aliases, variants, inferred identities or unknown identifiers.
+Exact-string checks cannot detect aliases, variants, inferred identities or unknown identifiers. Benchmark validation checks structure and substring presence, not legal or semantic correctness.
 
 ## Quick start
 
@@ -23,7 +24,17 @@ Requires Python 3.10 or later.
     pytest
     haki-eval demo
 
-The demo uses synthetic text and prints a JSON report.
+Load and validate the starter dataset:
+
+    from haki_eval import load_jsonl, split_by_document
+    records = load_jsonl("datasets/synthetic/kenyan_legal_documents.jsonl")
+    assignments = split_by_document(records, seed="study-v1")
+
+Record the seed and publish per-document-type split counts. The splitter is deterministic but not stratified.
+
+## Dataset
+
+See [the dataset card](docs/dataset-card.md), [record schema](datasets/schema/benchmark-record.schema.json) and [annotation guidelines](docs/annotation-guidelines.md). All sample names and identifiers are symbolic placeholders; there are no client records, real identity numbers, addresses or production data.
 
 ## Data handling
 
@@ -33,9 +44,9 @@ Use synthetic or explicitly authorised, appropriately minimised data only. Never
 
 For every reported result, record dataset version, sample selection, language/script, OCR engine and version, preprocessing, annotation protocol, exclusions and software version. Publish raw counts alongside rates. Do not present proposed targets as achieved results.
 
-## Roadmap
+## Limitations and roadmap
 
-This release is a metrics foundation. Annotated benchmark sets, OCR adapters, structured extraction evaluation, human-review studies and independent validation remain future work. No benchmark results are claimed.
+The starter set has ten text-only English examples and is too small and templated to support accuracy, privacy, fairness or generalisation claims. It contains no OCR images, Kiswahili samples, independent adjudication or validated legal annotations. Expansion, expert annotation, scanned-document ground truth, structured extraction evaluation and advocate time studies remain future work. No benchmark performance results are claimed.
 
 ## Licence
 
