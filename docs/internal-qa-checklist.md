@@ -22,7 +22,7 @@ The corpus must remain described as **synthetic, author-prepared, and not indepe
 ### B. File and schema integrity
 
 - [ ] Parse every JSONL record successfully.
-- [ ] Check required fields, data types and allowed values against the applicable JSON Schema.
+- [ ] Run `haki-eval validate-datasets` to validate both text corpora and the OCR manifest against the Draft 2020-12 JSON Schemas and verify referenced SVG assets/transcripts.
 - [ ] Check record identifiers are unique.
 - [ ] Check each record is assigned to the intended document category.
 - [ ] Check referenced files and ground-truth assets exist.
