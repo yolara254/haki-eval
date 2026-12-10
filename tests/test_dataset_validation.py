@@ -1,6 +1,6 @@
 import json
-import shutil
 from pathlib import Path
+import shutil
 
 from haki_eval.dataset_validation import validate_datasets
 
