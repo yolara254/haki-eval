@@ -2,7 +2,7 @@
 
 ## Status
 
-This branch now includes five clean, synthetic SVG page masters with a JSONL ground-truth manifest. These are vector page fixtures, not camera-captured or raster-scanned images. No OCR engine has been run and no OCR performance results are claimed. The twenty-record JSONL legal-text corpus remains separate.
+This repository includes five clean, synthetic SVG page masters with a JSONL ground-truth manifest. These are vector page fixtures, not camera-captured or raster-scanned images. The CI workflow rasterises the masters, runs Tesseract and records WER/CER for controlled synthetic variants. Those smoke-test measurements are pipeline outputs only; they are not evidence of generalisable OCR performance. The twenty-record v0.1 JSONL legal-text corpus remains separate.
 
 ## Dataset construction
 
