@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
@@ -42,7 +42,7 @@ def _load_jsonl(path: Path, label: str, validator: Draft202012Validator) -> tupl
             continue
 
         records.append(record)
-        for error in sorted(validator.iter_errors(record), key=lambda item: list(item.path)):
+        for error in sorted(validator.iter_errors(record), key=lambda item: tuple(str(part) for part in item.path)):
             location = ".".join(str(part) for part in error.absolute_path) or "<record>"
             errors.append(f"{label}:{line_number}: {location}: {error.message}")
 
