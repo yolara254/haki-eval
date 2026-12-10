@@ -1,7 +1,10 @@
 import pytest
 
 from haki_eval.metrics import exact_string_leakage, pseudonymisation_coverage
-from haki_eval.privacy import detect_kenyan_identifiers, pseudonymise_detected_identifiers
+from haki_eval.privacy import (
+    detect_kenyan_identifiers,
+    pseudonymise_detected_identifiers,
+)
 
 
 SYNTHETIC_TEXT = (
