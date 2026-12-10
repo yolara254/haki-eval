@@ -14,8 +14,15 @@ ALLOWED_DOCUMENT_TYPES = {
     "court_order",
     "hearing_notice",
 }
-REQUIRED_FIELDS = {"document_id", "document_type", "title", "text", "language", "synthetic", "annotations"}
-ALLOWED_SPLITS = {"train", "dev", "test"}
+REQUIRED_FIELDS = {
+    "document_id",
+    "document_type",
+    "title",
+    "text",
+    "language",
+    "synthetic",
+    "annotations",
+}
 
 
 class BenchmarkValidationError(ValueError):
@@ -31,7 +38,8 @@ def load_jsonl(path: str | Path) -> list[dict]:
             try:
                 records.append(json.loads(line))
             except json.JSONDecodeError as exc:
-                raise BenchmarkValidationError(f"Invalid JSON on line {line_number}: {exc}") from exc
+                message = f"Invalid JSON on line {line_number}: {exc}"
+                raise BenchmarkValidationError(message) from exc
     validate_records(records)
     return records
 
@@ -39,6 +47,8 @@ def load_jsonl(path: str | Path) -> list[dict]:
 def validate_records(records: Iterable[dict]) -> None:
     seen = set()
     for index, record in enumerate(records):
+        if not isinstance(record, dict):
+            raise BenchmarkValidationError(f"Record {index} must be a JSON object")
         missing = REQUIRED_FIELDS - record.keys()
         if missing:
             raise BenchmarkValidationError(f"Record {index} missing fields: {sorted(missing)}")
@@ -52,17 +62,20 @@ def validate_records(records: Iterable[dict]) -> None:
             raise BenchmarkValidationError(f"Record {document_id} is not explicitly marked synthetic")
         if not isinstance(record["text"], str) or not record["text"].strip():
             raise BenchmarkValidationError(f"Record {document_id} has empty text")
+        if not isinstance(record["language"], str) or not record["language"].strip():
+            raise BenchmarkValidationError(f"Record {document_id} has an invalid language")
+        if not isinstance(record["title"], str) or not record["title"].strip():
+            raise BenchmarkValidationError(f"Record {document_id} has an empty title")
         if not isinstance(record["annotations"], list):
             raise BenchmarkValidationError(f"Record {document_id} annotations must be a list")
         for annotation in record["annotations"]:
-            if set(annotation) != {"label", "text"}:
+            if not isinstance(annotation, dict) or set(annotation) != {"label", "text"}:
                 raise BenchmarkValidationError(f"Record {document_id} has malformed annotation")
-            if not annotation["label"] or not annotation["text"]:
+            if not all(isinstance(annotation[key], str) and annotation[key].strip() for key in ("label", "text")):
                 raise BenchmarkValidationError(f"Record {document_id} has blank annotation values")
             if annotation["text"] not in record["text"]:
-                raise BenchmarkValidationError(
-                    f"Annotation {annotation['text']!r} is not present in {document_id} text"
-                )
+                message = f"Annotation {annotation['text']!r} is not present in {document_id} text"
+                raise BenchmarkValidationError(message)
 
 
 def document_type_coverage(records: Iterable[dict]) -> dict[str, int]:
