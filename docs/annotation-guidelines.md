@@ -6,6 +6,6 @@
 4. Do not convert placeholders into plausible real names, identity numbers, phone numbers or addresses.
 5. If a placeholder is ambiguous, record the ambiguity in a separate annotation note rather than guessing its meaning.
 6. Review each annotation against the text; the validator checks exact substring presence but cannot determine whether the label is semantically correct.
-7. Any future human-annotated benchmark should use two independent annotators on a documented subset, adjudicate disagreements and publish the annotation guide/version.
+7. For this author-prepared corpus, use the documented internal QA checklist and record any corrections. Independent annotators and adjudication are not part of the current workflow.
 
-This starter set is for software plumbing and schema tests, not a gold-standard legal corpus.
+This starter set is for software plumbing and schema tests, not a gold-standard legal corpus. Any future dataset with newly commissioned human annotations should define its own annotation QA method and limitations before results are reported.
