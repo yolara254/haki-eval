@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+
 @dataclass(frozen=True)
 class IdentifierMatch:
     """A detected candidate identifier and its character span."""
