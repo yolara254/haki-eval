@@ -16,8 +16,8 @@ DATASET = Path(__file__).parents[1] / "datasets" / "synthetic" / "kenyan_legal_d
 def test_synthetic_dataset_loads_and_covers_all_document_types():
     records = load_jsonl(DATASET)
     coverage = document_type_coverage(records)
-    assert len(records) == 10
-    assert all(count >= 1 for count in coverage.values())
+    assert len(records) == 20
+    assert set(coverage.values()) == {4}
     assert all(record["synthetic"] is True for record in records)
 
 
