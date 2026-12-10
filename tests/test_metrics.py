@@ -1,5 +1,12 @@
 import pytest
-from haki_eval.metrics import cer, exact_string_leakage, identifier_detection_metrics, pseudonymisation_coverage, wer
+
+from haki_eval.metrics import (
+    cer,
+    exact_string_leakage,
+    identifier_detection_metrics,
+    pseudonymisation_coverage,
+    wer,
+)
 
 
 def test_wer():
