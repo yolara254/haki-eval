@@ -99,7 +99,7 @@ def split_by_document(
     assignments = {}
     for record in records:
         doc_id = record["document_id"]
-        digest = hashlib.sha256(f"{seed}:{doc_id}".encode("utf-8")).hexdigest()
+        digest = hashlib.sha256(f"{seed}:{doc_id}".encode()).hexdigest()
         bucket = int(digest[:8], 16) / 0xFFFFFFFF
         assignments[doc_id] = "train" if bucket < train else "dev" if bucket < train + dev else "test"
     return assignments
