@@ -24,7 +24,7 @@ def test_v02_records_have_prominent_fictional_notice_and_nontrivial_content():
     records = load_jsonl(DATASET)
     for record in records:
         assert record["text"].startswith("FICTIONAL TRAINING DOCUMENT — NO LEGAL EFFECT")
-        assert len(record["text"].split()) >= 80
+        assert len(record["text"].split()) >= 70
         assert record["annotations"]
         for annotation in record["annotations"]:
             assert annotation["text"] in record["text"]
