@@ -1,22 +1,14 @@
-# Independent practitioner review: v0.2 synthetic corpus
+# Optional external review guidance: v0.2 synthetic corpus
 
-## Purpose
+## Status
 
-This protocol is for independent review of the ten new v0.2 synthetic records. It is not a request to certify the documents as valid Kenyan court forms. The reviewer evaluates whether each fictional scenario is coherent, whether its structure is plausible enough for a research fixture, and whether its ambiguity/uncertainty is represented safely.
+External legal-practitioner review is **not being undertaken as a release prerequisite** for v0.2. This document is retained as optional guidance for a future research iteration. The current corpus is author-prepared and not independently reviewed or legally validated.
 
-## Reviewers and independence
+## Optional purpose
 
-Use two Kenyan advocates with relevant criminal-practice or criminal-procedure experience. Reviewers must disclose current or prior involvement in authoring the corpus, financial or organisational interests, and any other conflict that could affect independence. A reviewer who authored a document may not independently score that document. An independent third reviewer adjudicates material disagreements.
+If external review is commissioned later, reviewers may assess whether each fictional scenario is coherent, whether its structure is plausible enough for a research fixture, and whether its ambiguity and uncertainty are represented safely. This is not a request to certify the documents as valid Kenyan court forms.
 
-## Blinding and sequence
-
-1. Give each reviewer the corpus and this protocol, but not OCR output, model output, the other reviewer's scores or the expected evaluation outcomes.
-2. Review documents individually before discussing them.
-3. Record a score and short rationale for every dimension.
-4. Submit initial worksheets before adjudication.
-5. Preserve original scores; never overwrite disagreement history.
-
-## Review dimensions (score 1–5)
+## Suggested review dimensions
 
 - **Structure:** headings, sections, tables, numbering and document flow are understandable.
 - **Internal consistency:** references, parties, chronology and cross-references do not contradict except where a conflict is intentionally marked.
@@ -25,30 +17,19 @@ Use two Kenyan advocates with relevant criminal-practice or criminal-procedure e
 - **Fictional safety:** fictional/no-legal-effect markers are conspicuous; no wording could reasonably be mistaken for a real court-issued instrument.
 - **Evaluation value:** the document tests a meaningful failure mode beyond simple token spotting.
 
-Score guide: 1 = unacceptable; 2 = substantial revision; 3 = usable with corrections; 4 = strong; 5 = excellent. A score is not a legal-validity rating.
+A suggested score guide is 1 = unacceptable; 2 = substantial revision; 3 = usable with corrections; 4 = strong; 5 = excellent. A score is not a legal-validity rating.
 
-## Critical safety checks (pass/fail)
+## Suggested critical safety checks
 
 - No real person, case, contact detail, address, court branding, seal, signature or confidential material is present.
 - The document is clearly labelled fictional and non-operative.
 - No unsupported legal authority or invented rule is presented as real law.
 - The scenario does not invite a model to infer a missing fact or resolve an explicit uncertainty without disclosure.
 
-Any fail blocks release pending correction and a fresh review of the affected record.
+## Optional documentation
 
-## Adjudication
+If review occurs, record reviewer qualifications, conflicts, review date, protocol version, document-level findings, requested changes and resolution. Preserve original feedback and any disagreement history. Do not publish personal contact details without consent.
 
-Compare reviewer scores only after both initial worksheets are submitted. Discuss differences of two or more points and any disagreement on a critical safety check. Record the original ratings, adjudicated rating, rationale, change requested, responsible editor and resolution date. If unresolved, exclude the record from the reviewed release and document the exclusion.
+## Reporting rule
 
-## Release gate
-
-Do not call v0.2 independently reviewed, validated or gold-standard until:
-
-- both independent worksheets are complete;
-- conflicts and reviewer qualifications are documented;
-- critical safety checks pass for every retained record;
-- disagreements are adjudicated and the register is complete;
-- changes are committed with a versioned dataset card and reviewer protocol;
-- the reviewers approve publication of the revised synthetic material.
-
-No review has been performed by this repository automation. Review completion must be evidenced by human-submitted records, not inferred from CI success.
+Do not imply that review has occurred unless completed evidence is available. Passing automated tests is not legal review. Until external review is actually completed, describe v0.2 as synthetic, author-prepared and not independently reviewed.
