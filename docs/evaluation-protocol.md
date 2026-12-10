@@ -6,11 +6,11 @@ This protocol defines a repeatable method for selected failure modes in AI-assis
 
 ## Data boundary
 
-Use synthetic Kenyan legal-document examples by default. Real or derived data requires documented authority, purpose limitation, minimisation, access controls, retention rules and approval before collection or processing. Never place personal or confidential case data in this public repository.
+Use synthetic Kenyan legal-document examples by default. Real or derived data requires documented authority, purpose limitation, minimisation, access controls, retention rules and approval before collection or processing. Never place personal or confidential case data in this public repository. The starter dataset is described in [the dataset card](dataset-card.md).
 
 ## Minimum run record
 
-Record protocol version/date; dataset identifier and version; document count/types; synthetic or authorised status; annotation method; language/script and scan quality; OCR engine/model and version; preprocessing; identifier taxonomy and adjudication; pseudonymisation rules; software commit and Python version; exclusions and limitations.
+Record protocol version/date; dataset identifier and version; document count/types; synthetic or authorised status; annotation method; language/script and scan quality; OCR engine/model and version; preprocessing; identifier taxonomy and adjudication; pseudonymisation rules; software commit and Python version; exclusions and limitations; and split seed plus per-type split counts.
 
 ## Metrics
 
@@ -21,7 +21,7 @@ Record protocol version/date; dataset identifier and version; document count/typ
 
 ## Sampling and annotation
 
-Define the target population before sampling. Keep document-level splits when tuning; avoid near-duplicates across tuning and test sets. Independently annotate a subset, adjudicate disagreements under written rules and report sample size, exclusions and limitations. Do not count pages from one file as independent cases.
+Define the target population before sampling. Keep document-level splits when tuning; avoid near-duplicates across tuning and test sets. Independently annotate a subset, adjudicate disagreements under written rules and report sample size, exclusions and limitations. Do not count pages from one file as independent cases. The current ten-record starter set is not large enough for inferential claims and its deterministic split utility is not stratified.
 
 ## Reporting
 
