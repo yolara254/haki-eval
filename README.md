@@ -26,6 +26,14 @@ Requires Python 3.10 or later.
     pytest
     haki-eval demo
 
+
+
+Validate all synthetic datasets, JSON Schemas, OCR manifest references and SVG transcripts:
+
+    haki-eval validate-datasets
+
+This command uses Draft 2020-12 JSON Schema validation, checks duplicate document IDs, verifies OCR source-record references, prevents asset paths escaping the repository, and checks SVG visible text against the manifest transcript. It is a structural fixture check, not semantic/legal validation or evidence of OCR performance.
+
 Load and validate the starter dataset:
 
     from haki_eval import load_jsonl, split_by_document
