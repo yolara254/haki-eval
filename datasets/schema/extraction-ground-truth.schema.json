@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HAKI-EVAL structured extraction ground truth",
+  "description": "Synthetic, author-prepared exact field/value annotations; not legal or semantic validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["document_id", "fields"],
+  "properties": {
+    "document_id": {"type": "string", "minLength": 1},
+    "fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1},
+        "uniqueItems": true
+      }
+    }
+  }
+}
