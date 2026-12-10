@@ -6,7 +6,7 @@
 - Status: initial synthetic fixture set; not a validated benchmark.
 - Format: JSON Lines, one document record per line.
 - Language: English (`en`) only in this initial version.
-- Document count: 10 (two examples in each of five document categories).
+- Document count: 20 (four examples in each of five document categories).
 
 ## Intended use
 
@@ -22,7 +22,7 @@ Annotations identify exact placeholder strings in the text. Labels are coarse ca
 
 ## Splits
 
-Use `split_by_document` with a recorded seed. Assignment is deterministic and exclusive at document level, but the initial splitter is not stratified. With only ten documents, a split may omit a category from dev or test; report per-category counts and do not infer generalisation from this set.
+Use `split_by_document` with a recorded seed. Assignment is deterministic and exclusive at document level, but the initial splitter is not stratified. With twenty documents, a split may still omit a category from dev or test; report per-category counts and do not infer generalisation from this set.
 
 ## Limitations
 
