@@ -13,7 +13,7 @@ This branch now includes five clean, synthetic SVG page masters with a JSONL gro
 5. Preserve the exact visible text, reading order, punctuation and line content in `reference_text`. Record page number and source record ID.
 6. Keep all variants of one source document in the same evaluation split. Never split pages or degraded variants from one source across train, development and test.
 
-## Current starter assets\n\nThe starter manifest contains one clean vector master for each of the five document categories. The SVG visible text is checked against the reference transcript by a repository test. Rasterised PNGs and controlled degradation variants remain the next technical step.\n\n## Controlled image variants
+## Current starter assets\n\nThe starter manifest contains one clean vector master for each of the five document categories. The SVG visible text is checked against the reference transcript by a repository test. A reproducible script now rasterises each SVG master to PNG, generates clean, grayscale, blur, skew and downsampled variants, runs Tesseract and records raw text plus WER/CER. CI uploads these generated outputs as a short-lived artifact. These controlled synthetic images are not representative of real scans.\n\n## Controlled image variants
 
 For each clean master, create separately identified variants for one controlled factor at a time, such as mild blur, skew, reduced resolution, grayscale conversion or compression. Record the transformation and parameters. Do not combine several degradations unless the combined condition is explicitly named and reported.
 
