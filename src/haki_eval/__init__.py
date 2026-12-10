@@ -8,6 +8,11 @@ from .benchmark import (
     split_by_document,
     validate_records,
 )
+from .extraction import (
+    evaluate_extraction_records,
+    extraction_field_metrics,
+    load_extraction_jsonl,
+)
 from .metrics import (
     BinaryMetrics,
     LeakageResult,
@@ -25,8 +30,11 @@ __all__ = [
     "LeakageResult",
     "cer",
     "document_type_coverage",
+    "evaluate_extraction_records",
     "exact_string_leakage",
+    "extraction_field_metrics",
     "identifier_detection_metrics",
+    "load_extraction_jsonl",
     "load_jsonl",
     "pseudonymisation_coverage",
     "split_by_document",
