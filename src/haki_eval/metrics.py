@@ -1,7 +1,9 @@
 """Dependency-free evaluation metrics with explicit denominator semantics."""
+
 from __future__ import annotations
+
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
-from typing import Iterable
 
 
 def _distance(a: list[str], b: list[str]) -> int:
@@ -43,6 +45,7 @@ class BinaryMetrics:
     precision: float
     recall: float
     f1: float
+
     def to_dict(self) -> dict:
         return asdict(self)
 
@@ -65,14 +68,22 @@ def identifier_detection_metrics(expected: Iterable[str], detected: Iterable[str
 class LeakageResult:
     checked_count: int
     leaked: tuple[str, ...]
+
     @property
     def leakage_count(self) -> int:
         return len(self.leaked)
+
     @property
     def leakage_rate(self) -> float:
         return self.leakage_count / self.checked_count if self.checked_count else 0.0
+
     def to_dict(self) -> dict:
-        return {"checked_count": self.checked_count, "leakage_count": self.leakage_count, "leakage_rate": self.leakage_rate, "leaked": list(self.leaked)}
+        return {
+            "checked_count": self.checked_count,
+            "leakage_count": self.leakage_count,
+            "leakage_rate": self.leakage_rate,
+            "leaked": list(self.leaked),
+        }
 
 
 def pseudonymisation_coverage(expected_identifiers: Iterable[str], text: str) -> float:
